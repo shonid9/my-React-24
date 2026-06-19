@@ -1,0 +1,41 @@
+.marquee {
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: clamp(1rem, 2.2vw, 1.6rem);
+  background: var(--ink);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee__track--rev {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+.marquee__group {
+  display: flex;
+}
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 4vw, 3.4rem);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--bone);
+  padding-inline: 1.4rem;
+}
+.marquee__star {
+  color: var(--signal);
+  margin-left: 2.2rem;
+  font-size: 0.6em;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,103 @@
+.creed {
+  padding-block: clamp(5rem, 12vh, 9rem);
+  border-top: 1px solid var(--line);
+}
+.creed__grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.creed__head {
+  position: sticky;
+  top: 18vh;
+}
+.creed__title {
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  margin-top: 1rem;
+  line-height: 0.9;
+}
+.creed__note {
+  margin-top: 1.6rem;
+  max-width: 30ch;
+  color: var(--bone-dim);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.creed__list {
+  list-style: none;
+}
+.creed__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.4rem);
+  padding-block: clamp(1.6rem, 3.5vh, 2.6rem);
+  border-top: 1px solid var(--line);
+  transition: padding-left 0.5s var(--ease);
+}
+.creed__row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.creed__row.is-active {
+  padding-left: clamp(0.5rem, 2vw, 1.8rem);
+}
+.creed__n {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--ash);
+  transition: color 0.4s var(--ease);
+}
+.creed__row.is-active .creed__n {
+  color: var(--signal);
+}
+.creed__row-title {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 3.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  transition: color 0.4s var(--ease);
+}
+.creed__row.is-active .creed__row-title {
+  color: var(--signal);
+}
+.creed__row-line {
+  margin-top: 0.7rem;
+  max-width: 46ch;
+  color: var(--bone-dim);
+  font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+  line-height: 1.55;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.55s var(--ease), opacity 0.5s var(--ease), margin 0.4s var(--ease);
+}
+.creed__row.is-active .creed__row-line {
+  max-height: 8rem;
+  opacity: 1;
+}
+.creed__plus {
+  font-size: 1.4rem;
+  color: var(--ash);
+  transition: transform 0.5s var(--ease), color 0.4s var(--ease);
+}
+.creed__row.is-active .creed__plus {
+  color: var(--signal);
+  transform: rotate(45deg) scale(1.2);
+}
+
+@media (max-width: 860px) {
+  .creed__grid {
+    grid-template-columns: 1fr;
+  }
+  .creed__head {
+    position: static;
+  }
+  /* on touch, always show the lines */
+  .creed__row-line {
+    max-height: 8rem;
+    opacity: 1;
+  }
+}

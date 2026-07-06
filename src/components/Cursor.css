@@ -1,0 +1,57 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border: 1px solid rgba(244, 241, 234, 0.6);
+  border-radius: 50%;
+  transition: width 0.35s var(--ease), height 0.35s var(--ease),
+    background 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.cursor-ring.is-active {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: var(--signal);
+  background: rgba(255, 59, 47, 0.08);
+}
+.cursor-ring.has-label {
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.cursor-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+  text-align: center;
+  line-height: 1.1;
+}
+.cursor-ring.has-label .cursor-label {
+  opacity: 1;
+}

@@ -1,0 +1,120 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(6rem, 14vh, 9rem);
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  overflow: hidden;
+}
+
+.hero__glow {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 80vw;
+  height: 80vw;
+  max-width: 1100px;
+  max-height: 1100px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 59, 47, 0.18), transparent 60%);
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 30ch;
+}
+.hero__intro-line {
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  color: var(--bone-dim);
+  line-height: 1.45;
+}
+.hero__coord {
+  text-align: right;
+  max-width: 12ch;
+  line-height: 1.6;
+}
+
+.hero__title {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(4.5rem, 23vw, 24rem);
+  line-height: 0.82;
+  text-align: center;
+  margin-block: auto;
+}
+.hero__word {
+  display: inline-block;
+}
+.hero__word--out {
+  letter-spacing: -0.005em;
+}
+
+.hero__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.hero__scroll {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hero__scroll-ring {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: border-color 0.4s var(--ease);
+}
+.hero__scroll:hover .hero__scroll-ring {
+  border-color: var(--signal);
+}
+.hero__arrow {
+  font-size: 1.1rem;
+  animation: bob 1.8s var(--ease-in-out) infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(3px); }
+}
+.hero__claim {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .hero__coord {
+    display: none;
+  }
+  .hero__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+  .hero__claim {
+    text-align: left;
+  }
+}

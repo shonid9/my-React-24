@@ -1,0 +1,90 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  pointer-events: all;
+}
+
+.loader__inner {
+  position: relative;
+  z-index: 2;
+  width: min(90vw, var(--maxw));
+  padding-inline: var(--gutter);
+}
+
+.loader__stack {
+  display: flex;
+  flex-direction: column;
+}
+.loader__word {
+  display: inline-block;
+  font-size: clamp(3.5rem, 16vw, 16rem);
+  color: var(--bone);
+  line-height: 0.84;
+}
+.loader__word:nth-child(2) {
+  margin-left: 0.5em;
+}
+.loader__dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.12em;
+  border-radius: 50%;
+  background: var(--signal);
+  vertical-align: baseline;
+}
+
+.loader__meta {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.loader__count {
+  font-family: var(--display);
+  font-size: clamp(2rem, 6vw, 5rem);
+  line-height: 1;
+  color: var(--bone);
+}
+
+.loader__bar {
+  margin-top: 0.8rem;
+  height: 2px;
+  width: 100%;
+  background: var(--line);
+  overflow: hidden;
+}
+.loader__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  background: var(--signal);
+  transition: transform 0.1s linear;
+}
+
+/* curtain wipe */
+.loader__curtains {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+}
+.loader__panel {
+  flex: 1;
+  background: var(--ink);
+  transform-origin: top;
+  transform: scaleY(1);
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.loader--out .loader__panel {
+  transform: scaleY(0);
+}
+.loader--out {
+  pointer-events: none;
+}
